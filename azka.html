@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فواتير ومخزون Azka Foods — نسخة تجريبية</title>
+<meta name="description" content="نسخة تجريبية شغالة من نظام فواتير ومخزون عربي على شكل شغل Azka Foods.">
+<style>
+:root{--ink:#1d1d1f;--ink2:#6b6b70;--hair:#e6e3dd;--page:#f4f1ea;--card:#fff;--teal:#0f6b62;--sand:#f6f2e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:"Segoe UI","Helvetica Neue",Arial,"Noto Naskh Arabic",sans-serif;line-height:1.65}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h1{font-size:32px;line-height:1.25;margin:0 0 6px;font-weight:600}
+.fact{color:var(--teal);font-size:15px;margin:0 0 12px}
+.intro{font-size:18px;color:#333;margin:0 0 20px}
+img.hero{width:100%;border-radius:14px;display:block;margin:0 0 8px}
+.cap{font-size:13px;color:var(--ink2);margin:0 0 24px}
+h2{font-size:21px;margin:28px 0 12px;font-weight:600}
+.facts{display:grid;grid-template-columns:1fr;gap:8px}
+.facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hair);padding:8px 0}
+.facts span:first-child{color:var(--ink2)}
+.facts span:last-child{font-weight:600}
+.row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--hair);padding:10px 0;align-items:baseline}
+.row .d{color:var(--ink2);font-size:13px}
+.row .v{font-weight:600;white-space:nowrap}
+.row .v.paid{color:var(--teal)}
+.row .v.low{color:#a3321f}
+.note{background:var(--sand);border-radius:12px;padding:14px 16px;font-size:15px;margin:16px 0}
+.small{font-size:13px;color:var(--ink2)}
+label{display:block;font-size:14px;color:var(--ink2);margin:16px 0 6px}
+select,button{font-family:inherit}
+select{width:100%;padding:12px;border:1px solid var(--hair);border-radius:10px;background:#fff;font-size:15px}
+.picker{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+.picker button{text-align:right;padding:12px 14px;border:1px solid var(--hair);border-radius:10px;background:#fff;font-size:15px;cursor:pointer}
+.picker button:hover{border-color:var(--teal)}
+.inv{border:1px solid var(--hair);border-radius:14px;padding:14px;margin-top:12px}
+.inv .head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--ink2);font-size:14px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+.line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--hair)}
+.line .n{font-weight:600}
+.line .q{color:var(--ink2);font-size:13px}
+.line .a{font-weight:600;text-align:left}
+.line button{grid-column:1/-1;justify-self:start;background:none;border:0;color:#a3321f;font-size:13px;cursor:pointer;padding:0}
+.tot{display:grid;gap:6px;padding-top:10px}
+.tot div{display:flex;justify-content:space-between}
+.tot .g{font-weight:700;font-size:18px}
+.clear{margin-top:10px;background:none;border:1px solid var(--hair);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px}
+ul{padding-inline-start:20px;margin:8px 0}
+li{margin:6px 0}
+footer{margin-top:24px;font-size:13px;color:var(--ink2);border-top:1px solid var(--hair);padding-top:14px}
+@media(min-width:768px){
+ .wrap{padding:32px}
+ .card{padding:40px}
+ h1{font-size:40px}
+ .facts{grid-template-columns:1fr 1fr;gap:8px 32px}
+ .picker{grid-template-columns:1fr 1fr}
+ .line{grid-template-columns:1fr 150px 130px auto;align-items:center}
+ .line button{grid-column:auto;justify-self:end}
+}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+<h1>فواتير ومخزون Azka Foods</h1>
+<p class="fact">نسخة تجريبية شغالة</p>
+<p class="intro">النظام على أصناف وعملاء على شكل شغل Azka Foods في استيراد وتوزيع مواد غذائية. جرّب تعمل فاتورة تحت وشوف الحساب بيتحرك.</p>
+<img class="hero" src="hero%20(3).jpg" alt="مكتب عليه رزمة فواتير مطبوعة وآلة حاسبة وموبايل بيعرض تقرير مبيعات">
+<p class="cap">صورة توضيحية: الفواتير والتقارير اللي بتطلع من النظام.</p>
+
+<h2>الشهر الحالي</h2>
+<div class="facts" id="facts"></div>
+
+<h2>آخر فواتير</h2>
+<div id="invoices"></div>
+<p class="small">أرقام وأصناف توضيحية على شكل شغل الشركة، مش فواتير حقيقية.</p>
+
+<h2>المخزون</h2>
+<div id="stock"></div>
+
+<h2>اعمل فاتورة دلوقتي</h2>
+<label for="client">العميل</label>
+<select id="client"></select>
+<p class="small">دوس على أي صنف يضيفه للفاتورة، ودوس تاني يزود الكمية.</p>
+<div class="picker" id="picker"></div>
+<div id="invbox"></div>
+
+<h2>النظام بيغطي</h2>
+<ul>
+<li>فواتير عربي بالضريبة، وطباعة أو PDF في ثانية.</li>
+<li>مخزون بالأصناف والوحدات، وتنبيه لما الصنف يقرب يخلص.</li>
+<li>كشف حساب لكل عميل وأرصدة مستحقة في نظرة واحدة.</li>
+<li>تقارير مبيعات شهرية وأرباح لكل صنف.</li>
+<li>شغال على الموبايل واللابتوب، وبياناتك على سيرفر خاص بيك.</li>
+</ul>
+
+<div class="note"><strong>السعر:</strong> النظام كامل 15,000 جنيه. مفيش اشتراك إجباري ولا رسوم تجهيز.</div>
+
+<footer>نسخة تجريبية للعرض: الأصناف والأرقام توضيحية، والنسخة الحقيقية بتتبني على أصنافكم وأسعاركم وأسماء عملائكم. العرض 10 دقايق أونلاين، ومفيش أي التزام بعدها.</footer>
+</div></div>
+<script>
+const DATA = {"name": "Azka Foods", "kpis": {"invoices": 97, "sales": 523800, "receivables": 96400}, "clients": [["madina", "هايبر المدينة — القاهرة"], ["nile", "أسواق النيل — الجيزة"], ["amal", "جملة الأمل — طنطا"], ["rahma", "سوبر ماركت الرحمة — الإسكندرية"], ["baraka", "ميني ماركت البركة — المنصورة"]], "products": [{"sku": "rice5", "name": "Mehran أرز بسمتي 5 كجم", "unit": "كرتونة 4", "price": 1280, "stock": 58, "min": 24}, {"sku": "rice1", "name": "Mehran أرز بسمتي 1 كجم", "unit": "كرتونة 10", "price": 690, "stock": 102, "min": 40}, {"sku": "curry", "name": "Mehran كاري ماسالا 50 جم", "unit": "كرتونة 24", "price": 336, "stock": 46, "min": 24}, {"sku": "chutney", "name": "Mehran شاتني ماسالا 50 جم", "unit": "كرتونة 24", "price": 336, "stock": 19, "min": 24}, {"sku": "pepper", "name": "Mehran فلفل أسود مطحون 100 جم", "unit": "كرتونة 12", "price": 420, "stock": 63, "min": 24}, {"sku": "cumin", "name": "Mehran كمون مطحون 100 جم", "unit": "كرتونة 12", "price": 384, "stock": 34, "min": 24}, {"sku": "lentil", "name": "عدس أصفر 1 كجم", "unit": "كرتونة 10", "price": 310, "stock": 88, "min": 30}, {"sku": "flour", "name": "دقيق فاخر 1 كجم", "unit": "كرتونة 10", "price": 260, "stock": 120, "min": 50}], "invoices": [{"no": "AZ-3306", "client": "هايبر المدينة", "date": "18 ديسمبر", "amount": 18460, "paid": true, "status": "مدفوعة"}, {"no": "AZ-3305", "client": "أسواق النيل", "date": "18 ديسمبر", "amount": 9310, "paid": false, "status": "آجل 30 يوم"}, {"no": "AZ-3304", "client": "جملة الأمل", "date": "17 ديسمبر", "amount": 22480, "paid": true, "status": "مدفوعة"}, {"no": "AZ-3303", "client": "سوبر ماركت الرحمة", "date": "16 ديسمبر", "amount": 6120, "paid": false, "status": "آجل 15 يوم"}, {"no": "AZ-3302", "client": "ميني ماركت البركة", "date": "15 ديسمبر", "amount": 3970, "paid": true, "status": "مدفوعة"}]};
+const nf = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+const money = n => nf.format(Math.round(n)) + ' ج.م';
+const VAT = 0.14;
+let lines = [];
+
+const bySku = new Map(DATA.products.map(p => [p.sku, p]));
+const low = DATA.products.filter(p => p.stock <= p.min).length;
+
+document.getElementById('facts').innerHTML = [
+ ['فواتير صادرة', nf.format(DATA.kpis.invoices) + ' فاتورة'],
+ ['إجمالي المبيعات', money(DATA.kpis.sales)],
+ ['أرصدة عملاء مستحقة', money(DATA.kpis.receivables)],
+ ['أصناف تحت حد الطلب', low + ' من ' + DATA.products.length],
+].map(([k,v]) => '<div><span>'+k+'</span><span>'+v+'</span></div>').join('');
+
+document.getElementById('invoices').innerHTML = DATA.invoices.map(i =>
+ '<div class="row"><div><div>'+i.no+' · '+i.client+'</div><div class="d">'+i.date+' · '+i.status+'</div></div>'+
+ '<div class="v '+(i.paid?'paid':'')+'">'+money(i.amount)+'</div></div>').join('');
+
+document.getElementById('stock').innerHTML = DATA.products.map(p =>
+ '<div class="row"><div><div>'+p.name+'</div><div class="d">'+p.unit+' · '+money(p.price)+'</div></div>'+
+ '<div class="v '+(p.stock<=p.min?'low':'')+'">'+(p.stock<=p.min? p.stock+' · تحت الحد' : p.stock+' متاح')+'</div></div>').join('');
+
+const sel = document.getElementById('client');
+sel.innerHTML = DATA.clients.map(c => '<option value="'+c[0]+'">'+c[1]+'</option>').join('');
+
+document.getElementById('picker').innerHTML = DATA.products.map(p =>
+ '<button type="button" data-sku="'+p.sku+'">'+p.name+' · '+money(p.price)+'</button>').join('');
+document.getElementById('picker').addEventListener('click', e => {
+  const b = e.target.closest('button[data-sku]'); if(!b) return;
+  const sku = b.dataset.sku; const f = lines.find(l => l.sku === sku);
+  if (f) f.qty++; else lines.push({sku, qty:1});
+  render();
+});
+
+function render(){
+  const box = document.getElementById('invbox');
+  if(!lines.length){ box.innerHTML = '<div class="note"><strong>الفاتورة فاضية</strong><br>اختار عميل من فوق وابدأ تضيف أصناف. الحساب بيظهر هنا فورًا مع ضريبة القيمة المضافة 14%.</div>'; return; }
+  const subtotal = lines.reduce((s,l)=> s + bySku.get(l.sku).price * l.qty, 0);
+  const vat = subtotal * VAT;
+  const units = lines.reduce((n,l)=> n + l.qty, 0);
+  const clientName = sel.options[sel.selectedIndex].text;
+  box.innerHTML = '<div class="inv"><div class="head"><span>فاتورة · '+clientName+'</span><span>'+lines.length+' أصناف · '+units+' وحدة</span></div>' +
+   lines.map(l => { const p = bySku.get(l.sku);
+     return '<div class="line"><span class="n">'+p.name+'</span><span class="q">'+l.qty+' × '+money(p.price)+'</span>'+
+     '<span class="a">'+money(p.price*l.qty)+'</span><button type="button" data-drop="'+l.sku+'">حذف</button></div>'; }).join('') +
+   '<div class="tot"><div><span>الإجمالي قبل الضريبة</span><span>'+money(subtotal)+'</span></div>'+
+   '<div><span>ضريبة القيمة المضافة 14%</span><span>'+money(vat)+'</span></div>'+
+   '<div class="g"><span>الإجمالي</span><span>'+money(subtotal+vat)+'</span></div></div>'+
+   '<button type="button" class="clear" id="clear">امسح الفاتورة</button></div>';
+  box.querySelectorAll('[data-drop]').forEach(b => b.onclick = () => { lines = lines.filter(l => l.sku !== b.dataset.drop); render(); });
+  document.getElementById('clear').onclick = () => { lines = []; render(); };
+}
+render();
+</script>
+</body>
+</html>
